@@ -943,11 +943,26 @@ function PageContact({ onNav, btnStyle }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("idle"); // idle | loading | success | error
 
-  const handleSend = () => {
-    const subject = encodeURIComponent(`Message from ${name || "your portfolio"}`);
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
-    window.location.href = `mailto:Timoteo.piaget@hotmail.com?subject=${subject}&body=${body}`;
+  const handleSend = async () => {
+    if (!name || !email || !message) return;
+    setStatus("loading");
+    try {
+      const res = await fetch("https://formspree.io/f/xbdbeebp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setName(""); setEmail(""); setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -995,16 +1010,27 @@ function PageContact({ onNav, btnStyle }) {
         </p>
       </Reveal>
       <Reveal delay={240}>
+        {status === "success" ? (
+          <div style={{ fontSize: 18, color: "var(--accent)" }}>
+            Message sent — I'll get back to you soon.
+          </div>
+        ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <Field label="Name" value={name} onChange={e => setName(e.target.value)} />
           <Field label="Email" type="email" value={email} onChange={e => setEmail(e.target.value)} />
           <Field label="Message" textarea value={message} onChange={e => setMessage(e.target.value)} />
+          {status === "error" && (
+            <p style={{ margin: 0, color: "#ff6b6b", fontSize: 14 }}>
+              Something went wrong — try again.
+            </p>
+          )}
           <div style={{ marginTop: 10 }}>
             <Btn primary size="lg" btnStyle={btnStyle} onClick={handleSend}>
-              Send →
+              {status === "loading" ? "Sending…" : "Send →"}
             </Btn>
           </div>
         </div>
+        )}
       </Reveal>
     </section>
   );
