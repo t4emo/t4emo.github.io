@@ -438,7 +438,7 @@ function PageHome({ onNav, btnStyle }) {
 function PageAbout({ onNav, btnStyle }) {
   const stats = [
     { value: "1", unit: "year", label: "experience" },
-    { value: "5", unit: "", label: "projects" },
+    { value: "2", unit: "", label: "projects" },
   ];
   return (
     <section
@@ -580,10 +580,10 @@ function PageProjects({ onNav, btnStyle }) {
     },
     {
       n: "02",
-      title: "Coming soon",
-      desc: "Next project in progress — stay tuned.",
-      tags: [],
-      coming: true,
+      title: "Etch-a-Sketch",
+      desc: "Interactive drawing app — dynamic grid generated with JS and Flexbox, hover coloring with random colors, adjustable grid size up to 100×100, and a reset button. DOM manipulation and event handling.",
+      tags: ["JavaScript", "HTML", "CSS"],
+      url: "https://github.com/t4emo/odin-Etch-a-Sketch",
     },
     {
       n: "03",
@@ -659,7 +659,7 @@ function PageProjects({ onNav, btnStyle }) {
 function ProjectCard({ project }) {
   const [hover, setHover] = useState(false);
   const handleClick = () => {
-    if (project.url) window.open(project.url, "_blank", "noreferrer");
+    if (project.url) { const w = window.open(project.url, "_blank"); if (w) w.opener = null; }
   };
   return (
     <div
@@ -781,7 +781,7 @@ function ProjectCard({ project }) {
         {project.desc}
       </p>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {project.tags.map((t) => (
+        {project.tags?.map((t) => (
           <span
             key={t}
             style={{
@@ -809,7 +809,7 @@ function ProjectCard({ project }) {
           </span>
         ))}
       </div>
-      {!project.coming && (
+      {!project.coming && project.url && (
         <div
           style={{
             position: "absolute",
@@ -824,9 +824,7 @@ function ProjectCard({ project }) {
             justifyContent: "center",
             fontSize: 14,
             transition: "transform .3s, background .3s, color .3s",
-            transform: hover
-              ? "translate(0,0) rotate(0)"
-              : "translate(0,0) rotate(-30deg)",
+            transform: hover ? "rotate(0)" : "rotate(-30deg)",
             background: hover ? "var(--accent)" : "transparent",
             color: hover ? "var(--accent-ink)" : "var(--text)",
             borderColor: hover ? "var(--accent)" : "var(--border-strong)",
