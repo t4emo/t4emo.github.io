@@ -940,6 +940,16 @@ function SkillTile({ name }) {
    Page: CONTACT
    ============================================================ */
 function PageContact({ onNav, btnStyle }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSend = () => {
+    const subject = encodeURIComponent(`Message from ${name || "your portfolio"}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
+    window.location.href = `mailto:Timoteo.piaget@hotmail.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <section
       data-screen-label="05 Contact"
@@ -986,11 +996,11 @@ function PageContact({ onNav, btnStyle }) {
       </Reveal>
       <Reveal delay={240}>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <Field label="Name" />
-          <Field label="Email" />
-          <Field label="Message" textarea />
+          <Field label="Name" value={name} onChange={e => setName(e.target.value)} />
+          <Field label="Email" type="email" value={email} onChange={e => setEmail(e.target.value)} />
+          <Field label="Message" textarea value={message} onChange={e => setMessage(e.target.value)} />
           <div style={{ marginTop: 10 }}>
-            <Btn primary size="lg" btnStyle={btnStyle}>
+            <Btn primary size="lg" btnStyle={btnStyle} onClick={handleSend}>
               Send →
             </Btn>
           </div>
@@ -1000,8 +1010,20 @@ function PageContact({ onNav, btnStyle }) {
   );
 }
 
-function Field({ label, textarea }) {
+function Field({ label, textarea, type = "text", value, onChange }) {
   const [focus, setFocus] = useState(false);
+  const sharedStyle = {
+    background: "var(--bg-elev)",
+    border: `1px solid ${focus ? "var(--accent)" : "var(--border)"}`,
+    borderRadius: 8,
+    padding: "14px 16px",
+    color: "var(--text)",
+    fontFamily: "inherit",
+    fontSize: 15,
+    outline: "none",
+    transition: "border .2s, box-shadow .2s",
+    boxShadow: focus ? "0 0 0 3px var(--accent-glow)" : "none",
+  };
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <span
@@ -1017,39 +1039,20 @@ function Field({ label, textarea }) {
       {textarea ? (
         <textarea
           rows={5}
+          value={value}
+          onChange={onChange}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          style={{
-            background: "var(--bg-elev)",
-            border: `1px solid ${focus ? "var(--accent)" : "var(--border)"}`,
-            borderRadius: 8,
-            padding: "14px 16px",
-            color: "var(--text)",
-            fontFamily: "inherit",
-            fontSize: 15,
-            outline: "none",
-            resize: "vertical",
-            transition: "border .2s, box-shadow .2s",
-            boxShadow: focus ? "0 0 0 3px var(--accent-glow)" : "none",
-          }}
+          style={{ ...sharedStyle, resize: "vertical" }}
         />
       ) : (
         <input
-          type="text"
+          type={type}
+          value={value}
+          onChange={onChange}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          style={{
-            background: "var(--bg-elev)",
-            border: `1px solid ${focus ? "var(--accent)" : "var(--border)"}`,
-            borderRadius: 8,
-            padding: "14px 16px",
-            color: "var(--text)",
-            fontFamily: "inherit",
-            fontSize: 15,
-            outline: "none",
-            transition: "border .2s, box-shadow .2s",
-            boxShadow: focus ? "0 0 0 3px var(--accent-glow)" : "none",
-          }}
+          style={sharedStyle}
         />
       )}
     </label>
