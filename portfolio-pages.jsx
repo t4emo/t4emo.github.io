@@ -438,7 +438,7 @@ function PageHome({ onNav, btnStyle }) {
 function PageAbout({ onNav, btnStyle }) {
   const stats = [
     { value: "1", unit: "year", label: "experience" },
-    { value: "2", unit: "", label: "projects" },
+    { value: "3", unit: "", label: "projects" },
   ];
   return (
     <section
@@ -587,6 +587,13 @@ function PageProjects({ onNav, btnStyle }) {
     },
     {
       n: "03",
+      title: "Calculator",
+      desc: "A fully playable calculator in the browser. Chainable operations, operator selection and an AC reset — built with vanilla JavaScript, focusing on game logic and DOM manipulation.",
+      tags: ["JavaScript", "HTML", "CSS"],
+      url: "https://t4emo.github.io/odin-Calculator/",
+    },
+    {
+      n: "04",
       title: "Coming soon",
       desc: "More to come as the Odin Project journey continues.",
       tags: [],
