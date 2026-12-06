@@ -370,11 +370,11 @@ function PageHome({ onNav, btnStyle }) {
               textWrap: "pretty",
             }}
           >
-            Learning{" "}
-            <span style={{ color: "var(--text)" }}>web development</span>{" "}
-            through{" "}
-            <span style={{ color: "var(--text)" }}>The Odin Project</span>.
-            Building real things from scratch, one project at a time.
+            Developer in{" "}
+            <span style={{ color: "var(--text)" }}>C / C++</span>, building
+            real apps with{" "}
+            <span style={{ color: "var(--text)" }}>AI (Claude)</span> as my
+            co-pilot.
           </p>
         </Reveal>
         <Reveal
@@ -438,7 +438,7 @@ function PageHome({ onNav, btnStyle }) {
 function PageAbout({ onNav, btnStyle }) {
   const stats = [
     { value: "1", unit: "year", label: "experience" },
-    { value: "3", unit: "", label: "projects" },
+    { value: "1", unit: "", label: "cisco certification" },
   ];
   return (
     <section
@@ -483,10 +483,10 @@ function PageAbout({ onNav, btnStyle }) {
                 textWrap: "pretty",
               }}
             >
-              I'm T4emo — I studied C, C++ and Java at school, and I'm now
-              diving into{" "}
-              <span style={{ color: "var(--accent)" }}>web development</span>{" "}
-              through The Odin Project.
+              I'm T4emo — I code in{" "}
+              <span style={{ color: "var(--accent)" }}>C and C++</span>, and I
+              build software hand in hand with{" "}
+              <span style={{ color: "var(--accent)" }}>AI (Claude)</span>.
             </p>
             <p
               style={{
@@ -498,9 +498,10 @@ function PageAbout({ onNav, btnStyle }) {
               }}
             >
               I like building things from scratch and understanding how they
-              work. Currently working through HTML, CSS and JavaScript —
-              shipping small projects as I go. Open to any opportunity where
-              I can keep learning fast.
+              work — from low-level code to networks. My main project is Coco
+              IPTV, a cross-platform IPTV player, and I recently earned the
+              Cisco Networking Academy "Networking Basics" certification. Open
+              to any opportunity where I can keep learning fast.
             </p>
 
             <div
@@ -573,31 +574,10 @@ function PageProjects({ onNav, btnStyle }) {
   const projects = [
     {
       n: "01",
-      title: "Rock Paper Scissors",
-      desc: "Classic game built in vanilla JavaScript. DOM manipulation, game logic and a clean UI — my first real JS project via The Odin Project.",
-      tags: ["JavaScript", "HTML", "CSS"],
-      url: "https://github.com/t4emo/odin-Rock-Paper-Scissors",
-    },
-    {
-      n: "02",
-      title: "Etch-a-Sketch",
-      desc: "Interactive drawing app — dynamic grid generated with JS and Flexbox, hover coloring with random colors, adjustable grid size up to 100×100, and a reset button. DOM manipulation and event handling.",
-      tags: ["JavaScript", "HTML", "CSS"],
-      url: "https://github.com/t4emo/odin-Etch-a-Sketch",
-    },
-    {
-      n: "03",
-      title: "Calculator",
-      desc: "A fully playable calculator in the browser. Chainable operations, operator selection and an AC reset — built with vanilla JavaScript, focusing on game logic and DOM manipulation.",
-      tags: ["JavaScript", "HTML", "CSS"],
-      url: "https://t4emo.github.io/odin-Calculator/",
-    },
-    {
-      n: "04",
-      title: "Coming soon",
-      desc: "More to come as the Odin Project journey continues.",
-      tags: [],
-      coming: true,
+      title: "Coco IPTV",
+      desc: "Free, open-source IPTV player (Xtream Codes & M3U) for Windows, Linux, Android and iPad. One shared React interface, an Electron + mpv desktop engine and Capacitor mobile apps.",
+      tags: ["TypeScript", "React", "Electron"],
+      url: "https://github.com/t4emo/coco-iptv",
     },
   ];
   return (
@@ -647,12 +627,15 @@ function PageProjects({ onNav, btnStyle }) {
               textWrap: "pretty",
             }}
           >
-            A short selection — quality over quantity.
+            One project I'm proud of — quality over quantity.
           </div>
         </div>
       </Reveal>
 
-      <div className="grid-projects">
+      <div
+        className="grid-projects"
+        style={{ gridTemplateColumns: "minmax(0, 560px)" }}
+      >
         {projects.map((p, i) => (
           <Reveal key={p.n} delay={150 + i * 100}>
             <ProjectCard project={p} />
@@ -856,10 +839,26 @@ const TECH_ICONS = {
   "C++": `${DEVICON}/cplusplus/cplusplus-original.svg`,
   Java: `${DEVICON}/java/java-original.svg`,
   C: `${DEVICON}/c/c-original.svg`,
+  TypeScript: `${DEVICON}/typescript/typescript-original.svg`,
+  React: `${DEVICON}/react/react-original.svg`,
+  Electron: `${DEVICON}/electron/electron-original.svg`,
+  "Claude AI": "https://cdn.simpleicons.org/claude",
+  Cisco: "https://cdn.simpleicons.org/cisco",
 };
 
+const CERTIFICATIONS = [
+  {
+    issuer: "Cisco Networking Academy",
+    title: "Networking Basics",
+    subtitle: "Notions de base sur les réseaux",
+    date: "Dec 2026",
+    icon: "Cisco",
+    url: "https://www.credly.com/badges/25981f57-b632-467a-9b9d-ef4113803245/public_url",
+  },
+];
+
 function PageSkills({ onNav, btnStyle }) {
-  const skills = ["JavaScript", "HTML", "CSS", "Git", "C++", "Java", "C"];
+  const skills = ["C", "C++", "Claude AI"];
   return (
     <section
       data-screen-label="04 Skills"
@@ -898,7 +897,110 @@ function PageSkills({ onNav, btnStyle }) {
           </Reveal>
         ))}
       </div>
+
+      <Reveal delay={150 + skills.length * 90 + 80}>
+        <div
+          style={{
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: 12,
+            letterSpacing: 3,
+            color: "var(--text-muted)",
+            margin: "64px 0 20px",
+          }}
+        >
+          / CERTIFICATIONS
+        </div>
+      </Reveal>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {CERTIFICATIONS.map((c, i) => (
+          <Reveal key={c.title} delay={150 + skills.length * 90 + 160 + i * 90}>
+            <CertCard cert={c} />
+          </Reveal>
+        ))}
+      </div>
     </section>
+  );
+}
+
+function CertCard({ cert }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <a
+      href={cert.url}
+      target="_blank"
+      rel="noreferrer"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 22,
+        padding: "20px 24px",
+        border: "1px solid var(--border)",
+        borderColor: hover ? "var(--accent)" : "var(--border)",
+        borderRadius: 14,
+        background: "var(--bg-elev)",
+        color: "var(--text)",
+        textDecoration: "none",
+        maxWidth: 640,
+        transition: "transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s",
+        transform: hover ? "translateY(-3px)" : "translateY(0)",
+        boxShadow: hover
+          ? "0 18px 44px rgba(0,0,0,0.25), 0 0 0 1px var(--accent-glow)"
+          : "none",
+      }}
+    >
+      <div
+        style={{
+          width: 64,
+          height: 64,
+          flexShrink: 0,
+          borderRadius: 12,
+          background: "#ffffff",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <img
+          src={TECH_ICONS[cert.icon]}
+          alt={cert.issuer}
+          style={{ width: "70%", height: "70%", objectFit: "contain" }}
+        />
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div
+          style={{
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: 11,
+            letterSpacing: 2,
+            color: "var(--text-muted)",
+            textTransform: "uppercase",
+          }}
+        >
+          {cert.issuer} · {cert.date}
+        </div>
+        <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: -0.4, marginTop: 6 }}>
+          {cert.title}
+        </div>
+        {cert.subtitle && (
+          <div style={{ fontSize: 14, color: "var(--text-muted)", marginTop: 2 }}>
+            {cert.subtitle}
+          </div>
+        )}
+      </div>
+      <div
+        style={{
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: 12,
+          color: hover ? "var(--accent)" : "var(--text-muted)",
+          whiteSpace: "nowrap",
+          transition: "color .2s",
+        }}
+      >
+        View badge ↗
+      </div>
+    </a>
   );
 }
 
@@ -939,6 +1041,22 @@ function SkillTile({ name }) {
           transform: hover ? "scale(1.08) rotate(-4deg)" : "scale(1)",
         }}
       />
+      <span
+        style={{
+          position: "absolute",
+          bottom: 14,
+          left: 0,
+          right: 0,
+          textAlign: "center",
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: 12,
+          letterSpacing: 1.5,
+          color: hover ? "var(--text)" : "var(--text-muted)",
+          transition: "color .2s",
+        }}
+      >
+        {name}
+      </span>
     </div>
   );
 }
