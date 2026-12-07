@@ -438,7 +438,7 @@ function PageHome({ onNav, btnStyle }) {
 function PageAbout({ onNav, btnStyle }) {
   const stats = [
     { value: "1", unit: "year", label: "experience" },
-    { value: "1", unit: "", label: "cisco certification" },
+    { value: "2", unit: "", label: "certifications" },
   ];
   return (
     <section
@@ -872,6 +872,13 @@ const CERTIFICATIONS = [
     subtitle: "Notions de base sur les réseaux",
     date: "Dec 2026",
     icon: "Cisco",
+  },
+  {
+    issuer: "Claude Academy · Anthropic",
+    title: "Claude Code in Action",
+    subtitle: "Course completion badge",
+    date: "Dec 2026",
+    icon: "Claude AI",
   },
 ];
 
