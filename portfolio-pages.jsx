@@ -578,6 +578,7 @@ function PageProjects({ onNav, btnStyle }) {
       desc: "Free, open-source IPTV player (Xtream Codes & M3U) for Windows, Linux, Android and iPad. One shared React interface, an Electron + mpv desktop engine and Capacitor mobile apps.",
       tags: ["TypeScript", "React", "Electron"],
       url: "https://github.com/t4emo/coco-iptv",
+      icon: "coco-iptv.svg",
     },
   ];
   return (
@@ -716,6 +717,24 @@ function ProjectCard({ project }) {
             opacity="0.7"
           />
         </svg>
+        {project.icon && (
+          <img
+            src={project.icon}
+            alt={project.title}
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              width: "32%",
+              maxWidth: 140,
+              transform: hover
+                ? "translate(-50%, -50%) scale(1.06)"
+                : "translate(-50%, -50%)",
+              transition: "transform .4s cubic-bezier(.2,.7,.2,1)",
+              filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.35))",
+            }}
+          />
+        )}
         <span
           style={{
             position: "absolute",
@@ -727,7 +746,7 @@ function ProjectCard({ project }) {
             color: "var(--text-muted)",
           }}
         >
-          [ project shot · {project.n} ]
+          {!project.icon && `[ project shot · ${project.n} ]`}
         </span>
       </div>
 
@@ -853,7 +872,6 @@ const CERTIFICATIONS = [
     subtitle: "Notions de base sur les réseaux",
     date: "Dec 2026",
     icon: "Cisco",
-    url: "https://www.credly.com/badges/25981f57-b632-467a-9b9d-ef4113803245/public_url",
   },
 ];
 
@@ -923,31 +941,18 @@ function PageSkills({ onNav, btnStyle }) {
 }
 
 function CertCard({ cert }) {
-  const [hover, setHover] = useState(false);
   return (
-    <a
-      href={cert.url}
-      target="_blank"
-      rel="noreferrer"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+    <div
       style={{
         display: "flex",
         alignItems: "center",
         gap: 22,
         padding: "20px 24px",
         border: "1px solid var(--border)",
-        borderColor: hover ? "var(--accent)" : "var(--border)",
         borderRadius: 14,
         background: "var(--bg-elev)",
         color: "var(--text)",
-        textDecoration: "none",
         maxWidth: 640,
-        transition: "transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s",
-        transform: hover ? "translateY(-3px)" : "translateY(0)",
-        boxShadow: hover
-          ? "0 18px 44px rgba(0,0,0,0.25), 0 0 0 1px var(--accent-glow)"
-          : "none",
       }}
     >
       <div
@@ -989,18 +994,7 @@ function CertCard({ cert }) {
           </div>
         )}
       </div>
-      <div
-        style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 12,
-          color: hover ? "var(--accent)" : "var(--text-muted)",
-          whiteSpace: "nowrap",
-          transition: "color .2s",
-        }}
-      >
-        View badge ↗
-      </div>
-    </a>
+    </div>
   );
 }
 
