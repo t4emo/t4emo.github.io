@@ -395,9 +395,6 @@ function PageHome({ onNav, btnStyle }) {
           >
             Contact me
           </Btn>
-          <Btn size="lg" btnStyle={btnStyle}>
-            Download CV
-          </Btn>
         </Reveal>
         <Reveal delay={500} style={{ marginTop: 32, display: "flex", justifyContent: "center" }}>
           <a
